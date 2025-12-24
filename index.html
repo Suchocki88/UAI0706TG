@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.6: Tools for Truth - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .answer-key {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .answer-key h4 {
+            color: #c2185b;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .example-box {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 1rem 0;
+        }
+        .example-box p {
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        .timing-table td:first-child {
+            width: 100px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        blockquote {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .callout-box {
+            background: #fff8e1;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .callout-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f57c00;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Lesson 7.6: Tools for Truth</h1>
+            <div class="subtitle">Teacher's Guide</div>
+            <span class="lesson-info">Lab Day | Chapter 7: AI in Media | ~50 minutes</span>
+            <nav class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#preparation">Preparation</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#answer-key">Answer Key</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#" onclick="window.print(); return false;" style="background: rgba(255,255,255,0.3);">🖨️ Print</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+
+                <h3>Purpose</h3>
+                <p>Students learn and practice professional verification techniques. Detection skills from earlier lessons help identify suspicious content; verification skills help determine what's actually true. The goal isn't to become professional fact-checkers, but to develop habits and techniques that make students harder to fool—and less likely to spread misinformation themselves.</p>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Lateral reading:</strong> Search for information <em>about</em> a source, not just <em>from</em> it</li>
+                    <li><strong>Fighting fire with fire:</strong> The internet enables both misinformation and verification</li>
+                    <li><strong>No information in isolation:</strong> Nothing stands alone; context and corroboration matter</li>
+                    <li><strong>Reverse image search:</strong> Trace images to their origins, detect misuse</li>
+                    <li><strong>SIFT method:</strong> Stop, Investigate the source, Find better coverage, Trace claims</li>
+                    <li><strong>Verification as habit:</strong> Knowing techniques isn't enough; building habits matters</li>
+                    <li><strong>AI as thinking partner, not fact-checker:</strong> Alia can help strategize but can't verify</li>
+                </ul>
+
+                <h3>Connection to Chapter 7 Arc</h3>
+                <ul>
+                    <li><strong>7.1:</strong> Framework—AI excels at patterns, struggles with meaning</li>
+                    <li><strong>7.2:</strong> Detection through lyrics—hollow vocabulary</li>
+                    <li><strong>7.3:</strong> Detection through prose—AI artifacts</li>
+                    <li><strong>7.4:</strong> Creation—AI as mirror, authentic voice</li>
+                    <li><strong>7.5:</strong> Misinformation ecosystem—why it exists, cost asymmetry</li>
+                    <li><strong>7.6 (today):</strong> Verification techniques—practical tools for determining truth</li>
+                    <li><strong>7.7:</strong> Democracy and information quality</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>The Core Teaching</h4>
+                    <p>Professional fact-checkers spend <em>less</em> time on unfamiliar websites than novices—yet they're more accurate. The secret is lateral reading: instead of evaluating content directly, they investigate the source. Today students learn this approach and practice applying it systematically.</p>
+                </div>
+
+                <div class="callout-box">
+                    <p>Alia is a thinking partner, not a fact-checker.</p>
+                </div>
+
+                <p>This principle is central to the lesson. Students learn to use AI to strategize their verification approach—then do the actual verification themselves using external tools and sources.</p>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Ensure Alia interfaces are functional (two interfaces in this lesson)</li>
+                    <li>Familiarize yourself with the SIFT method so you can guide students through it</li>
+                    <li>Consider practicing lateral reading yourself on an unfamiliar source</li>
+                    <li>Review the three verification challenge claims so you can circulate effectively</li>
+                    <li>Optional: Have a reverse image search tool open to demonstrate if needed</li>
+                </ul>
+
+                <h3>Materials Needed</h3>
+                <ul>
+                    <li>Student access to Alia interface</li>
+                    <li>Student access to internet for lateral reading practice</li>
+                    <li>Field journals for documenting verification process</li>
+                </ul>
+
+                <h3>Room Setup</h3>
+                <p>Standard computer lab configuration. Students need individual access to both Alia and web browsers. Some paired work during the verification challenge can be productive.</p>
+
+                <div class="warning-box">
+                    <h4>Lab Day Pacing</h4>
+                    <p>This is a hands-on lesson. Students should spend most of their time practicing techniques, not reading. The lesson explicitly states this at the top: "Today is a lab-style lesson. Expect to spend most of your time practicing verification techniques rather than reading." Hold yourself to this—if you find yourself lecturing for more than 10 minutes total, recalibrate.</p>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Facilitation Guide</h2>
+
+                <h3>Timing Overview</h3>
+                <table class="timing-table">
+                    <tr>
+                        <th>Time</th>
+                        <th>Section</th>
+                        <th>Activity</th>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>A</td>
+                        <td>Opening: How professionals verify, lateral reading concept</td>
+                    </tr>
+                    <tr>
+                        <td>8 min</td>
+                        <td>B-C</td>
+                        <td>Lateral reading technique + Alia practice</td>
+                    </tr>
+                    <tr>
+                        <td>7 min</td>
+                        <td>D</td>
+                        <td>Reverse image search technique</td>
+                    </tr>
+                    <tr>
+                        <td>8 min</td>
+                        <td>E</td>
+                        <td>SIFT method</td>
+                    </tr>
+                    <tr>
+                        <td>10 min</td>
+                        <td>F</td>
+                        <td>Verification challenge (3 claims)</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>G-H</td>
+                        <td>Working with Alia: Verification support</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>I</td>
+                        <td>Building verification habit + detection/verification connection</td>
+                    </tr>
+                    <tr>
+                        <td>2 min</td>
+                        <td>—</td>
+                        <td>Field journal and reflection questions introduction</td>
+                    </tr>
+                </table>
+
+                <h3>Opening: How Professionals Verify (5 minutes)</h3>
+                
+                <div class="script-box">
+                    <div class="script-label">Opening Hook</div>
+                    <p>"Here's something surprising: professional fact-checkers spend less time on unfamiliar websites than you probably do—yet they're more accurate at spotting unreliable sources. How? They don't try to evaluate content directly. They immediately open new tabs and search for information about the source. This is called lateral reading, and today you're going to learn how to do it."</p>
+                </div>
+
+                <p>Introduce the two key framings:</p>
+                <ul>
+                    <li><strong>Fighting fire with fire:</strong> The internet enables both the problem (easy misinformation) and the solution (easy verification). Same technology, opposite uses.</li>
+                    <li><strong>No information in isolation:</strong> Misinformation succeeds when encountered alone. Lateral reading breaks that isolation by demanding context and corroboration.</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Keep It Brief</h4>
+                    <p>The opening should be 5 minutes maximum. Students will understand lateral reading better by doing it than by hearing about it. Get them to the practice quickly.</p>
+                </div>
+
+                <h3>Lateral Reading (8 minutes)</h3>
+                
+                <p>Walk through the technique briefly:</p>
+                <ol>
+                    <li>Open a new tab</li>
+                    <li>Search for information <em>about</em> the source</li>
+                    <li>Find out what reliable sources say about this site/organization/author</li>
+                    <li>Then decide whether to invest time reading the original</li>
+                </ol>
+
+                <p>What to look for: Who runs it? Track record? Funding? What do neutral parties say?</p>
+
+                <p><strong>Practice:</strong> Students use the provided Alia prompt about a hypothetical health claim. This gets them interacting with Alia immediately while thinking about verification.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Key Point</div>
+                    <p>"You spent two minutes searching instead of ten minutes reading—and you learned something far more valuable than what the article itself would have told you. That's the power of lateral reading."</p>
+                </div>
+
+                <h3>Reverse Image Search (7 minutes)</h3>
+                
+                <p>Cover the three types of image misuse:</p>
+                <ul>
+                    <li><strong>Real image, false caption:</strong> Genuine photo, misleading description</li>
+                    <li><strong>Old as new:</strong> Years-old photo presented as current</li>
+                    <li><strong>Wrong context:</strong> Image from one situation presented as another</li>
+                </ul>
+
+                <p>Explain the basic process without endorsing specific tools:</p>
+                <ol>
+                    <li>Save or copy the image</li>
+                    <li>Use a search engine's image search feature</li>
+                    <li>Upload the image or paste URL</li>
+                    <li>Review results for earlier appearances</li>
+                </ol>
+
+                <p>Walk through the three hypothetical scenarios. The key insight from Scenario 2: "No matches could mean it's new—or it could mean it was AI-generated. The lack of results is itself information."</p>
+
+                <h3>SIFT Method (8 minutes)</h3>
+                
+                <p>This is the systematic framework students will use for the verification challenge. Make sure each step is clear:</p>
+
+                <table>
+                    <tr>
+                        <th>Step</th>
+                        <th>What It Means</th>
+                        <th>Key Questions</th>
+                    </tr>
+                    <tr>
+                        <td><strong>S — Stop</strong></td>
+                        <td>Pause before reacting</td>
+                        <td>Am I reacting emotionally? What if I waited?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>I — Investigate</strong></td>
+                        <td>Lateral reading</td>
+                        <td>Who's behind this? What's their track record?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>F — Find</strong></td>
+                        <td>Better coverage</td>
+                        <td>What do other sources say? Multiple independent reports?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T — Trace</strong></td>
+                        <td>Find the original</td>
+                        <td>Where did this originate? Can I find the primary source?</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <h4>The "S" Is Crucial</h4>
+                    <p>Emphasize that "Stop" is the most important step. Misinformation exploits the impulse to react immediately. Everything else in SIFT depends on pausing first.</p>
+                </div>
+
+                <h3>Verification Challenge (10 minutes)</h3>
+                
+                <p>Students work through three hypothetical claims using SIFT. This is the core lab activity.</p>
+
+                <p><strong>The three claims:</strong></p>
+                <ol>
+                    <li><strong>Financial claim:</strong> Unknown website reports company bankruptcy, urges selling stock</li>
+                    <li><strong>Image claim:</strong> Photo of politician at controversial meeting, something looks off</li>
+                    <li><strong>Confirmation bias claim:</strong> Friend sends health article that confirms existing beliefs</li>
+                </ol>
+
+                <div class="tip-box">
+                    <h4>Circulating During the Challenge</h4>
+                    <p>Move among students. Listen for good SIFT applications to highlight later. Watch for students who skip "Stop" and jump straight to investigating—remind them that pausing the emotional reaction is the first step. If students finish early, encourage them to go deeper on one claim rather than rushing through all three.</p>
+                </div>
+
+                <p><strong>Important framing:</strong> The goal isn't always "true" or "false." Sometimes the honest answer is "I can't verify this—I'll withhold judgment." This is a valid and often wise conclusion.</p>
+
+                <h3>Working with Alia: Verification Support (5 minutes)</h3>
+                
+                <p>Students try verification prompts with Alia. Key teaching moment:</p>
+
+                <div class="callout-box">
+                    <p>Alia is a thinking partner, not a fact-checker.</p>
+                </div>
+
+                <p><strong>What Alia can do:</strong> Suggest strategies, break down claims, identify authoritative source types, brainstorm search terms</p>
+
+                <p><strong>What Alia cannot do:</strong> Access current information, click links, view images, guarantee accuracy, replace external verification</p>
+
+                <div class="script-box">
+                    <div class="script-label">Key Point</div>
+                    <p>"Alia can help you think through how to verify something. But Alia can't actually verify it for you. You need to do that work yourself using external tools and sources. And remember—Alia can be confidently wrong. Never treat Alia's statements as verified fact."</p>
+                </div>
+
+                <h3>Building Verification Habit (5 minutes)</h3>
+                
+                <p>Transition from skills to habits:</p>
+
+                <div class="script-box">
+                    <div class="script-label">Habit Framing</div>
+                    <p>"You now know how to verify information. But will you actually do it in your daily life? That's a different question. Knowing techniques and using them are different things."</p>
+                </div>
+
+                <p>Cover barriers: time, emotional investment, social pressure, "not my job" thinking.</p>
+
+                <p>Cover when verification matters most: before sharing harmful content, when emotionally triggered, when asked to take action, when something seems too good/bad to be true.</p>
+
+                <p><strong>Verification commitment:</strong> Students create a personal rule—a trigger for when they'll pause to verify. Examples in the lesson. This goes in their field journal.</p>
+
+                <p>Brief connection: Detection raises questions; verification answers them. Both needed.</p>
+
+                <h3>Field Journal and Reflection Questions (2 minutes)</h3>
+                
+                <p>Introduce the three field journal prompts and three reflection questions. These can be completed in class if time permits, or as homework.</p>
+            </section>
+
+            <!-- ANSWER KEY SECTION -->
+            <section id="answer-key" class="section">
+                <h2>Reflection Questions: Guidance</h2>
+
+                <div class="answer-key">
+                    <h4>Reflection Questions Overview</h4>
+                    <p>Lab Days use reflection questions rather than multiple choice. These require students to articulate their understanding of verification techniques and their application. Below is guidance on what strong responses include.</p>
+                </div>
+
+                <h3>Reflection Question 1</h3>
+                <p><strong>Prompt:</strong> The lesson distinguishes between "detection" (identifying AI-generated or manipulated content) and "verification" (determining whether something is true). Explain in your own words why both skills are necessary. Can you think of a situation where content might pass one test but fail the other?</p>
+
+                <div class="example-box">
+                    <h4>Example Strong Response:</h4>
+                    <p>"Detection and verification answer different questions. Detection asks 'Was this made by AI or manipulated?' Verification asks 'Is this actually true?' You need both because they don't overlap perfectly. Human-written content can be completely false—a person can deliberately lie, and it won't have any AI artifacts to detect. Meanwhile, AI-generated content could be accurate—if someone uses AI to summarize real research, the content might pass verification even though it fails detection. A journalist might use AI tools to help write an article based on solid sources (fails detection, passes verification), while a human conspiracy theorist might write a completely false article by hand (passes detection, fails verification). Detection tells you how something was made; verification tells you whether it's true."</p>
+                </div>
+
+                <p><strong>What to look for:</strong></p>
+                <ul>
+                    <li>Clear distinction between the two skills</li>
+                    <li>Understanding that they address different questions</li>
+                    <li>At least one valid example of content passing one test but failing the other</li>
+                </ul>
+
+                <h3>Reflection Question 2</h3>
+                <p><strong>Prompt:</strong> Lateral reading means searching for information <em>about</em> a source rather than evaluating content <em>within</em> the source. Why is this approach more effective than reading carefully and analyzing arguments? What does this tell you about how misinformation works?</p>
+
+                <div class="example-box">
+                    <h4>Example Strong Response:</h4>
+                    <p>"Reading deeply within an unfamiliar source is a trap because you're evaluating the source using only what the source provides. A skilled manipulator can make content that seems reasonable, cites studies that look credible, and presents logical-sounding arguments—all while being completely false. You can't detect these tricks by reading more carefully; you'll just fall deeper into the bubble they've created. Lateral reading works because it breaks that isolation. By immediately searching for outside perspectives, you refuse to evaluate content on its own terms. This tells us something important about how misinformation works: it succeeds when it's encountered alone, without context or comparison. The strategy depends on keeping you inside the source. Lateral reading defeats that strategy by immediately going outside."</p>
+                </div>
+
+                <p><strong>What to look for:</strong></p>
+                <ul>
+                    <li>Understanding that reading deeply keeps you "inside" the source</li>
+                    <li>Recognition that professional-looking content can still be false</li>
+                    <li>Connection to how misinformation succeeds (isolation, no outside context)</li>
+                    <li>Understanding that lateral reading breaks the isolation</li>
+                </ul>
+
+                <h3>Reflection Question 3</h3>
+                <p><strong>Prompt:</strong> The lesson suggests that the biggest barrier to verification isn't lack of skills—it's lack of habit. Do you agree? What would make you more likely to actually verify content when it matters? What would make you less likely?</p>
+
+                <div class="example-box">
+                    <h4>Example Strong Response:</h4>
+                    <p>"I agree that habit is the bigger barrier. After this lesson, I know how to verify—lateral reading, reverse image search, SIFT. The techniques aren't that hard. But will I actually use them when I'm scrolling through social media and something makes me angry or excited? Probably not, unless I build the habit deliberately. What would make me more likely: creating a specific trigger, like 'if I want to share something that makes me angry, I first spend 60 seconds checking the source.' Having that rule makes it automatic instead of requiring willpower each time. What would make me less likely: time pressure, emotional investment (if I really want something to be true, I don't want to find out it's false), and social pressure (if everyone's sharing it, stopping to verify feels like I'm being difficult). I think the emotional investment one is the hardest to overcome because it's not about time—it's about not wanting to know."</p>
+                </div>
+
+                <p><strong>What to look for:</strong></p>
+                <ul>
+                    <li>Honest self-assessment about verification likelihood</li>
+                    <li>Specific factors that would increase verification (triggers, rules, habits)</li>
+                    <li>Specific factors that would decrease verification (time, emotion, social pressure)</li>
+                    <li>Recognition that knowing and doing are different</li>
+                </ul>
+
+                <h3>Field Journal Prompts</h3>
+                <p>The three field journal prompts ask students to:</p>
+                <ol>
+                    <li>Document their SIFT process for one verification challenge claim</li>
+                    <li>Identify personal barriers to verification and strategies to overcome them</li>
+                    <li>Write their verification commitment (personal rule/trigger)</li>
+                </ol>
+
+                <p>These are process-focused rather than right/wrong. Evaluate based on engagement, specificity, and honest self-reflection.</p>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Students want to verify actual current content</h3>
+                <p><strong>Response:</strong> The lesson uses hypotheticals for good reason—real examples date quickly and can become politically charged. If students want to apply techniques to real content, that's great for outside class, but keep the lab focused on hypotheticals. "The skills transfer. Practice with these scenarios, then apply them to real content on your own time."</p>
+
+                <h3>Challenge: Students skip "Stop" in SIFT</h3>
+                <p><strong>Response:</strong> This is common. Students want to jump to investigation. Redirect: "Before you investigate, what was your initial reaction? What emotion did that claim trigger? That's the 'Stop' step—recognizing the emotional impulse before acting on it. Everything else in SIFT depends on pausing first."</p>
+
+                <h3>Challenge: Students treat Alia's responses as verified fact</h3>
+                <p><strong>Response:</strong> This is the key teaching moment. "What did Alia just tell you? Now—how would you verify that? Alia can help you think about verification, but Alia can be confidently wrong. You still need to check external sources." Consider having a student ask Alia something you know to be slightly wrong, then show how to verify and correct.</p>
+
+                <h3>Challenge: Students say "I don't have time to verify everything"</h3>
+                <p><strong>Response:</strong> Validate this: "You're right. You can't verify everything. The lesson addresses this—verification matters most in specific situations: before sharing harmful content, when emotionally triggered, when asked to take action. The skill isn't verifying everything; it's recognizing when verification matters and knowing how to do it."</p>
+
+                <h3>Challenge: Reverse image search doesn't work on some images</h3>
+                <p><strong>Response:</strong> This is addressed in Scenario 2—no results is itself information. "If reverse image search finds nothing, that could mean the image is new, or it could mean it was AI-generated, or it could mean it just hasn't been indexed. The lack of results tells you something: you need additional verification before trusting this image."</p>
+
+                <h3>Challenge: Students are cynical ("nothing can be trusted")</h3>
+                <p><strong>Response:</strong> Push back gently: "The goal isn't cynicism—it's calibration. Some sources are more reliable than others. Some claims are well-supported and others aren't. Verification helps you tell the difference. If you conclude 'nothing can be trusted,' you've overcorrected. The skill is learning when to trust, when to verify, and when to withhold judgment."</p>
+
+                <h3>Challenge: Running out of time before verification challenge</h3>
+                <p><strong>Response:</strong> The verification challenge is the core lab activity—prioritize it. If time is short, condense the technique explanations (students can read details later) and preserve at least 10 minutes for hands-on SIFT practice. One well-analyzed claim is better than three rushed ones.</p>
+            </section>
+
+            <!-- LOOKING AHEAD SECTION -->
+            <section id="looking-ahead" class="section">
+                <h2>Looking Ahead</h2>
+
+                <h3>Connection to Lesson 7.7</h3>
+                <p>The final lesson in Chapter 7 zooms out to the societal level: What does the misinformation problem mean for democracy? What happens when shared truth becomes harder to find? Students have now learned detection (7.2-7.3), creation (7.4), ecosystem understanding (7.5), and verification (7.6). Lesson 7.7 brings these threads together to consider the bigger picture.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Bridge to Next Lesson</div>
+                    <p>"Today you learned professional verification techniques—lateral reading, reverse image search, SIFT. You practiced applying them to hypothetical claims. And you created a personal commitment for when you'll verify. But verification can't solve everything. Tomorrow we'll consider the bigger picture: What does misinformation mean for democracy? What happens when we can't agree on basic facts?"</p>
+                </div>
+
+                <h3>Key Takeaways to Reinforce</h3>
+                <ol>
+                    <li><strong>Lateral reading is the foundation:</strong> Investigate the source, not just the content</li>
+                    <li><strong>Fighting fire with fire:</strong> The internet enables both misinformation and verification</li>
+                    <li><strong>No information in isolation:</strong> Context and corroboration matter; nothing stands alone</li>
+                    <li><strong>SIFT provides a system:</strong> Stop, Investigate, Find, Trace</li>
+                    <li><strong>"Stop" is the crucial step:</strong> Pause the emotional reaction before acting</li>
+                    <li><strong>Alia is a thinking partner, not a fact-checker:</strong> Use AI to strategize, then verify yourself</li>
+                    <li><strong>Habit matters more than skill:</strong> Knowing how to verify is easy; actually doing it requires intentional habit-building</li>
+                    <li><strong>Withholding judgment is valid:</strong> "I can't verify this" is an acceptable conclusion</li>
+                </ol>
+
+                <h3>Chapter 7 Roadmap</h3>
+                <table>
+                    <tr>
+                        <th>Lesson</th>
+                        <th>Focus</th>
+                        <th>Type</th>
+                    </tr>
+                    <tr>
+                        <td>7.1</td>
+                        <td>AI in Media—framework for capabilities and limitations</td>
+                        <td>Lesson Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.2</td>
+                        <td>The Lyrics Lab—detecting AI through "what is this about?" test</td>
+                        <td>Lab Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.3</td>
+                        <td>AI Writing vs. Human Writing—prose analysis and editing</td>
+                        <td>Lab Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.4</td>
+                        <td>Authentic Voice—AI as mirror, transformation activity</td>
+                        <td>Project Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.5</td>
+                        <td>Misinformation in the AI Age—ecosystem and incentives</td>
+                        <td>Discussion Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.6</td>
+                        <td>Tools for Truth—verification techniques</td>
+                        <td>Lab Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.7</td>
+                        <td>Democracy and Information Quality</td>
+                        <td>Discussion Day</td>
+                    </tr>
+                </table>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
